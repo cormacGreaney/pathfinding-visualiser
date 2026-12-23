@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pathfinding race</title>
+<meta name="description" content="Compare breadth-first search, Dijkstra and A* on a grid you can draw on.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Pathfinding race</h1>
+      <p>Three algorithms look for a way from the circle to the flag. Draw on the board to get in their way.</p>
+    </div>
+    <p class="by">Built by <a href="https://cormacgreaney.com">Cormac Greaney</a>, code on <a href="https://github.com/cormacGreaney/pathfinding-visualiser">GitHub</a></p>
+  </header>
+
+  <div class="bar">
+    <fieldset id="views"><legend>Show</legend></fieldset>
+    <div class="run">
+      <button id="run" class="main">Pause</button>
+      <button id="step">Step</button>
+      <label class="speed">Speed <input id="speed" type="range" min="1" max="10" value="5"></label>
+    </div>
+  </div>
+
+  <div id="boards"></div>
+  <p id="result" role="status"></p>
+
+  <fieldset id="tools"><legend>Pick one, then drag on the board to draw</legend></fieldset>
+  <div class="bar tools">
+    <div class="run">
+      <button id="undo" disabled>Undo</button>
+      <button id="clear">Clear</button>
+      <button id="maze">New maze</button>
+    </div>
+    <form id="nameform">
+      <label for="name">Write your own name in walls</label>
+      <input id="name" maxlength="6" autocomplete="off" spellcheck="false" placeholder="Type a name">
+      <button>Build it</button>
+    </form>
+  </div>
+</main>
+
+<section aria-label="How each algorithm works">
+  <article style="--c:var(--bfs)">
+    <h2>Breadth-first</h2>
+    <p>Checks everything one step away, then two steps, then three. It always finds the fewest steps, but it can't tell mud from open ground, so it will happily wade through.</p>
+  </article>
+  <article style="--c:var(--dijkstra)">
+    <h2>Dijkstra</h2>
+    <p>Always continues from the cheapest place it has reached so far. Mud costs five times as much to cross, so it goes around when that works out cheaper. It has no idea where the flag is.</p>
+  </article>
+  <article style="--c:var(--astar)">
+    <h2>A*</h2>
+    <p>Dijkstra with a sense of direction. It adds a guess at the distance left, so it tries cells nearer the flag first. The route costs the same, usually for far less checking.</p>
+  </article>
+</section>
+
+<footer>
+  <h2>Why I built this</h2>
+  <p>The basics matter in the area I work in, and this was a fun way to show how I think about them. I also wanted it to be something you can play with, not just read about. So draw a wall, drag the flag, and see what each algorithm does about it.</p>
+</footer>
+
+<script src="algorithms.js"></script>
+<script src="grids.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
